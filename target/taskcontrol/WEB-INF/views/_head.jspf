@@ -1,0 +1,52 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<link rel="stylesheet" ...>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.3.0/dist/tabler-icons.min.css">
+<style>
+    /* ââ AnimaÃ§Ãµes globais ââââââââââââââââââââââââââââââââââââââââ */
+    @keyframes pulse    { 0%,100%{transform:scale(1)}  50%{transform:scale(1.18)} }
+    @keyframes spin-slow{ from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes bounce-y { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ââ Menu de navegaÃ§Ã£o ââââââââââââââââââââââââââââââââââââââââ */
+    .nav a { display:inline-flex; align-items:center; gap:6px; }
+    .nav a i { font-size:16px; transition:transform .2s ease; }
+    .nav a:hover i { transform:translateY(-2px); }
+
+    /* ââ Cards de estatÃ­sticas ââââââââââââââââââââââââââââââââââââ */
+    .stat { display:flex; align-items:center; gap:14px; animation:fadeInUp .4s ease both; }
+    .stat:nth-child(1){animation-delay:.05s}
+    .stat:nth-child(2){animation-delay:.15s}
+    .stat:nth-child(3){animation-delay:.25s}
+    .stat-icon {
+        width:46px; height:46px; border-radius:10px;
+        display:flex; align-items:center; justify-content:center;
+        font-size:22px; flex-shrink:0;
+    }
+    .stat-icon.blue  { background:#E6F1FB; color:#185FA5; }
+    .stat-icon.amber { background:#FAEEDA; color:#854F0B; }
+    .stat-icon.green { background:#EAF3DE; color:#3B6D11; }
+    .stat:nth-child(1):hover .stat-icon-inner { animation:pulse     .8s ease   infinite; }
+    .stat:nth-child(2):hover .stat-icon-inner { animation:spin-slow 1.2s linear infinite; }
+    .stat:nth-child(3):hover .stat-icon-inner { animation:bounce-y  .7s ease   infinite; }
+
+    /* ââ Badges âââââââââââââââââââââââââââââââââââââââââââââââââââ */
+    .badge { display:inline-flex; align-items:center; gap:4px; }
+    .badge i { font-size:12px; }
+
+    /* ââ TÃ­tulos de secÃ§Ã£o ââââââââââââââââââââââââââââââââââââââââ */
+    .panel-header h1 i,
+    .panel-header h2 i { font-size:17px; vertical-align:-2px; margin-right:6px; }
+
+    /* ââ BotÃµes com Ã­cone âââââââââââââââââââââââââââââââââââââââââ */
+    .button { display:inline-flex; align-items:center; gap:6px; }
+
+    /* ââ Info-box (alterar estado) ââââââââââââââââââââââââââââââââ */
+    .info-box p { margin:6px 0; font-size:14px; }
+    .info-box p i { margin-right:6px; color:#888; }
+
+    /* ââ Alertas ââââââââââââââââââââââââââââââââââââââââââââââââââ */
+    .alert { display:flex; align-items:center; gap:8px; }
+    .alert i { font-size:16px; }
+</style>

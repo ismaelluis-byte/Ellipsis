@@ -1,0 +1,28 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<header class="topbar">
+    <strong>EllipsisControl</strong>
+    <nav class="nav">
+        <a href="${pageContext.request.contextPath}/dashboard"
+           ${navAtivo == 'dashboard' ? 'class="active"' : ''}>
+            <i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard
+        </a>
+        <a href="${pageContext.request.contextPath}/atividades"
+           ${navAtivo == 'atividades' ? 'class="active"' : ''}>
+            <i class="ti ti-checklist" aria-hidden="true"></i> Atividades
+        </a>
+        <c:if test="${sessionScope.utilizador.admin}">
+            <a href="${pageContext.request.contextPath}/relatorios"
+               ${navAtivo == 'relatorios' ? 'class="active"' : ''}>
+                <i class="ti ti-chart-bar" aria-hidden="true"></i> RelatÃ³rios
+            </a>
+            <a href="${pageContext.request.contextPath}/configuracoes"
+               ${navAtivo == 'configuracoes' ? 'class="active"' : ''}>
+                <i class="ti ti-settings" aria-hidden="true"></i> ConfiguraÃ§Ãµes
+            </a>
+        </c:if>
+        <a href="${pageContext.request.contextPath}/logout">
+            <i class="ti ti-logout" aria-hidden="true"></i> Sair
+        </a>
+    </nav>
+</header>
